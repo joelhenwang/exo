@@ -25,7 +25,7 @@
         };
       };
 
-      python = pkgs.python313;
+      python = pkgs.python312;
 
       # Overlay to provide build systems and custom packages
       buildSystemsOverlay = final: prev: {

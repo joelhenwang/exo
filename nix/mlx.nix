@@ -9,14 +9,14 @@
 , metal-toolchain
 , runCommand
 , fmt
-, python313Packages
+, python312Packages
 , uvLockMlxVersion
 }:
 
 assert stdenv.isDarwin;
 
 let
-  python = python313Packages.python;
+  python = python312Packages.python;
 
   # Static dependencies included directly during compilation
   gguf-tools = fetchFromGitHub {
@@ -95,26 +95,26 @@ let
     };
 
     build-system = [
-      python313Packages.setuptools
+      python312Packages.setuptools
     ];
 
     nativeBuildInputs = [
       cmake
       metal-toolchain
-      python313Packages.pypaBuildHook
-      python313Packages.pypaInstallHook
-      python313Packages.setuptools
-      python313Packages.typing-extensions
-      python313Packages.wheel
-      python313Packages.cmake
-      python313Packages.ninja
+      python312Packages.pypaBuildHook
+      python312Packages.pypaInstallHook
+      python312Packages.setuptools
+      python312Packages.typing-extensions
+      python312Packages.wheel
+      python312Packages.cmake
+      python312Packages.ninja
     ];
 
     buildInputs = [
       fmt
       gguf-tools
-      python313Packages.nanobind
-      python313Packages.pybind11
+      python312Packages.nanobind
+      python312Packages.pybind11
       apple-sdk_26
     ];
 

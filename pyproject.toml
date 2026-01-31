@@ -3,7 +3,7 @@ name = "exo"
 version = "0.3.0"
 description = "Exo"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.12,<4.0"
 dependencies = [
     "aiofiles>=24.1.0",
     "aiohttp>=3.12.14",
@@ -22,12 +22,14 @@ dependencies = [
     "mlx-lm",
     "tiktoken>=0.12.0", # required for kimi k2 tokenizer
     "hypercorn>=0.18.0",
-    "openai-harmony>=0.0.8",
+    "openai-harmony>=0.0.4", # Lowered to match TensorRT-LLM's requirement
     "httpx>=0.28.1",
     "tomlkit>=0.14.0",
     "pillow>=11.0,<12.0", # compatibility with mflux
-    "mflux==0.15.4",
+    # "mflux==0.15.4", # Temporarily disabled for Python 3.12 compatibility - depends on pillow<11.0 for py<3.13
     "python-multipart>=0.0.21",
+    "etcd3>=0.12.0",
+    # "tensorrt-llm", # Temporarily disabled for manual installation - let user install manually with pip
 ]
 
 [project.scripts]
@@ -90,7 +92,7 @@ reportInvalidCast = "error"
 reportUnnecessaryCast = "error"
 reportUnnecessaryTypeIgnoreComment = "error"
 
-pythonVersion = "3.13"
+pythonVersion = "3.12"
 pythonPlatform = "Darwin"
 
 exclude = ["**/.venv", "**/venv", "**/__pycache__", "**/exo_scripts", "**/.direnv", "**/rust", "**/.github"]

@@ -133,7 +133,7 @@
                 config.treefmt.build.wrapper
 
                 # PYTHON
-                python313
+python312
                 uv
                 ruff
                 basedpyright
@@ -162,7 +162,7 @@
             OPENSSL_NO_VENDOR = "1";
 
             shellHook = ''
-              export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:${python313}/lib"
+              export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:${python312}/lib"
               ${lib.optionalString stdenv.isLinux ''
                 export LD_LIBRARY_PATH="${openssl.out}/lib:$LD_LIBRARY_PATH"
               ''}
